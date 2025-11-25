@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Focus Group Kusisqa 2025-2</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #6A0DAD;
+    color: #4B0082;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+  header {
+    text-align: center;
+    padding: 2rem 1rem 1rem;
+    color: #F7E9FF;
+    z-index: 10;
+  }
+  header h1 { margin-bottom: 0.2rem; font-size: 2.5rem; }
+  header p {
+    font-weight: 600;
+    font-size: 1rem;
+    background-color: #BA68C8;
+    display: inline-block;
+    padding: 0.3rem 1rem;
+    border-radius: 12px;
+  }
+  main {
+    max-width: 900px;
+    margin: 1rem auto 3rem;
+    background-color: #F7E9FF;
+    border-radius: 12px;
+    box-shadow: 0 0 15px rgba(107,13,173,0.6);
+    padding: 1.5rem 2rem;
+  }
+  form { display: grid; gap: 1rem; }
+  label { font-weight: 700; color: #4B0082; }
+  input[type="text"], input[type="tel"], select {
+    width: 100%; padding: 0.5rem; border: 2px solid #BA68C8;
+    border-radius: 8px; font-size: 1rem; color: #4B0082; background-color: #fff;
+  }
+  .success-msg {
+    background: #4CAF50; color: white; padding: 0.7rem;
+    border-radius: 8px; font-weight: bold; display:none;
+  }
+  .error-msg { color:#D32F2F; font-weight:700; font-size:0.9rem; display:none; }
+  button {
+    background-color: #8E24AA; color: #F7E9FF; font-weight: 700;
+    font-size: 1.1rem; padding: 0.7rem; border:none; border-radius:10px;
+    cursor:pointer;
+  }
+  button:hover { background-color:#BA68C8; }
+  .sessions-container {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+    gap:1.5rem;
+  }
+  .session-table {
+    background-color:#EDE7F6; padding:1rem; border-radius:10px;
+    box-shadow:0 0 8px rgba(107,13,173,0.3);
+  }
+  table { width:100%; border-collapse:collapse; max-height:200px; overflow-y:auto; display:block; }
+  th, td { padding:6px 8px; border-bottom:1px solid #BA68C8; }
+  th { background:#BA68C8; color:white; position:sticky; top:0; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bienvenidos a los Focus Group 2025-2 Kusisqa</h1>
+  <p>⚠️ Solo puedes elegir un horario y asistir a una sesión.</p>
+</header>
+
+<main>
+  <div id="successMsg" class="success-msg">¡Inscripción realizada con éxito!</div>
+
+  <form id="focusForm" novalidate>
+    <div>
+      <label for="nombre">Nombre completo:</label>
+      <input type="text" id="nombre" name="nombre" maxlength="80" required />
+    </div>
+
+    <div>
+      <label for="celular">Número de celular (9 dígitos):</label>
+      <input type="tel" id="celular" name="celular" pattern="^[0-9]{9}$" maxlength="9" placeholder="9 dígitos" required />
+    </div>
+
+    <div>
+      <label for="area">Área:</label>
+      <input type="text" id="area" name="area" maxlength="40" required />
+    </div>
+
+    <div>
+      <label for="sesion">Elige una sesión:</label>
+      <select id="sesion" name="sesion" required>
+        <option value="" disabled selected>-- Selecciona una sesión --</option>
+
+        <option value="1">Primera sesión - Illari: martes 2 de diciembre, 8:00 PM - 10:00 PM</option>
+        <option value="2">Segunda sesión - Sarah: miércoles 3 de diciembre, 7:00 PM - 9:00 PM</option>
+        <option value="3">Tercera sesión - Urpi: viernes 5 de diciembre, 7:00 PM - 9:00 PM</option>
+        <option value="4">Cuarta sesión - Génesis: domingo 7 de diciembre, 9:30 PM - 11:30 PM</option>
+        <option value="5">Quinta sesión - Henry: lunes 8 de diciembre, 9:00 PM - 11:00 PM</option>
+      </select>
+    </div>
+
+    <button type="submit">Enviar inscripción</button>
+    <p class="error-msg" id="errorMsg"></p>
+  </form>
+
+  <section class="sessions-container">
+    <div class="session-table" id="session1"><h3>Primera sesión - Illari</h3><table><thead><tr><th>Nombre</th><th>Celular</th><th>Área</th></tr></thead><tbody></tbody></table></div>
+    <div class="session-table" id="session2"><h3>Segunda sesión - Sarah</h3><table><thead><tr><th>Nombre</th><th>Celular</th><th>Área</th></tr></thead><tbody></tbody></table></div>
+    <div class="session-table" id="session3"><h3>Tercera sesión - Urpi</h3><table><thead><tr><th>Nombre</th><th>Celular</th><th>Área</th></tr></thead><tbody></tbody></table></div>
+    <div class="session-table" id="session4"><h3>Cuarta sesión - Génesis</h3><table><thead><tr><th>Nombre</th><th>Celular</th><th>Área</th></tr></thead><tbody></tbody></table></div>
+    <div class="session-table" id="session5"><h3>Quinta sesión - Henry</h3><table><thead><tr><th>Nombre</th><th>Celular</th><th>Área</th></tr></thead><tbody></tbody></table></div>
+  </section>
+</main>
+
+<script>
+  let inscritos = JSON.parse(localStorage.getItem("inscritos")) || {1:[],2:[],3:[],4:[],5:[]};
+  const cuposMaximos = {1:30,2:30,3:30,4:30,5:30};
+
+  const form = document.getElementById("focusForm");
+  const errorMsg = document.getElementById("errorMsg");
+  const successMsg = document.getElementById("successMsg");
+
+  function guardarLocal() {
+    localStorage.setItem("inscritos", JSON.stringify(inscritos));
+  }
+
+  function pintarTablas() {
+    for (let s = 1; s <= 5; s++) {
+      const tbody = document.querySelector(`#session${s} tbody`);
+      tbody.innerHTML = "";
+      inscritos[s].forEach(d => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${d.nombre}</td><td>${d.celular}</td><td>${d.area}</td>`;
+        tbody.appendChild(tr);
+      });
+    }
+  }
+
+  pintarTablas();
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    errorMsg.style.display = "none";
+    successMsg.style.display = "none";
+
+    const nombre = form.nombre.value.trim();
+    const celular = form.celular.value.trim();
+    const area = form.area.value.trim();
+    const sesion = form.sesion.value;
+
+    if (!nombre || !celular || !area || !sesion) {
+      errorMsg.textContent = "Por favor completa todos los campos.";
+      errorMsg.style.display = "block";
+      return;
+    }
+
+    if (!/^[0-9]{9}$/.test(celular)) {
+      errorMsg.textContent = "El número debe tener exactamente 9 dígitos.";
+      errorMsg.style.display = "block";
+      return;
+    }
+
+    for (const key in inscritos) {
+      if (inscritos[key].some(p => p.celular === celular)) {
+        errorMsg.textContent = "Este número ya está inscrito en una sesión.";
+        errorMsg.style.display = "block";
+        return;
+      }
+    }
+
+    if (inscritos[sesion].length >= cuposMaximos[sesion]) {
+      errorMsg.textContent = "Esta sesión ya alcanzó el cupo máximo (30 participantes).";
+      errorMsg.style.display = "block";
+      return;
+    }
+
+    inscritos[sesion].push({nombre, celular, area});
+    guardarLocal();
+    pintarTablas();
+
+    successMsg.style.display = "block";
+    form.reset();
+  });
+</script>
+
+</body>
+</html>
